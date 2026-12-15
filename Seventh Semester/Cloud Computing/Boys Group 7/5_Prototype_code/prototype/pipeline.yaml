@@ -1,0 +1,28 @@
+# MLOps pipeline definition for the academic-support risk model.
+# Written in a generic, Kubeflow/SageMaker-Pipelines style; each step maps to
+# a script in this folder. In the prototype, run_all.sh executes the steps in order.
+pipeline: risk-model
+schedule: "0 2 * * *"          # nightly scoring; retraining is triggered by drift or each term
+parameters:
+  data_uri: data/students_term2.csv
+  champion: risk-v1
+  gate_auc: 0.80
+  psi_alert: 0.2
+steps:
+  - name: ingest-validate-train        # Gate 1 (schema, nulls, ranges) runs first inside train.py
+    run: python train.py --version v2 --data {{data_uri}} --champion {{champion}}
+    outputs: [data_sha256, model.joblib, model.onnx, run record (runs/ or MLflow)]
+    outputs: [model.joblib, model.onnx, run record (runs/ or MLflow)]
+  - name: evaluate                     # Gate 2: AUC >= gate_auc AND >= champion on same holdout
+    condition: metrics.auc >= {{gate_auc}} and metrics.auc >= metrics.champion_auc_on_this_holdout
+    on_fail: mark Rejected, stop
+  - name: register
+    outputs: [registry/risk-v2/model_card.json (status Pending)]
+  - name: human-approval               # Gate 3: named reviewer
+    run: python approve.py risk-v2 --reviewer advising-lead
+  - name: deploy
+    strategy: blue-green               # batch model: switch ACTIVE_MODEL; rollback = previous version
+    run: ACTIVE_MODEL=risk-v2 uvicorn serve:app
+  - name: monitor
+    metrics: [p95_latency_ms, error_rate, psi_per_feature, auc_vs_later_outcomes]
+    alert: any psi > {{psi_alert}} -> trigger retraining

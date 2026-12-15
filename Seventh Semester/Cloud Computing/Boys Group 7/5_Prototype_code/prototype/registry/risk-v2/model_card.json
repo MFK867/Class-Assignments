@@ -1,0 +1,28 @@
+{
+  "model_version": "risk-v2",
+  "status": "Approved",
+  "purpose": "Flag students who may need academic support; advisory only, never automated decisions.",
+  "features": [
+    "logins_7d",
+    "missed_submissions",
+    "avg_quiz",
+    "attendance_rate",
+    "forum_posts_30d",
+    "days_since_last_login"
+  ],
+  "metrics": {
+    "auc": 0.8747,
+    "accuracy": 0.815,
+    "f1": 0.684,
+    "train_seconds": 0.01,
+    "champion_auc_on_this_holdout": 0.8278
+  },
+  "gate_auc": 0.8,
+  "data_sha256": "678bd169b912210c",
+  "onnx": true,
+  "limitations": "Trained on synthetic data; must be re-validated and fairness-tested on real, pseudonymised data.",
+  "approval": {
+    "reviewer": "advising-lead",
+    "at": "2026-12-10T08:02:55+00:00"
+  }
+}
