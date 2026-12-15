@@ -1,0 +1,331 @@
+1
+00:00:00,600 --> 00:00:01,770
+From cloud to edge:
+
+2
+00:00:01,770 --> 00:00:02,571
+AI in action.
+
+3
+00:00:02,571 --> 00:00:11,992
+In the next few minutes, we follow an AI model from the first line of data to the moment it answers a student, and we look at what it costs to get there.
+
+4
+00:00:13,500 --> 00:00:16,459
+Picture a university that wants three AI services.
+
+5
+00:00:16,459 --> 00:00:19,595
+A chatbot that answers student questions at any hour.
+
+6
+00:00:19,595 --> 00:00:25,040
+A system that spots students who may need academic support, so advisors can reach out early.
+
+7
+00:00:25,040 --> 00:00:28,413
+And a tool that tags thousands of scanned library images.
+
+8
+00:00:28,413 --> 00:00:35,159
+Each one needs data, training, the right hardware, reliable serving, constant monitoring, and a budget that holds.
+
+9
+00:00:35,159 --> 00:00:37,408
+And each one raises the same question:
+
+10
+00:00:37,408 --> 00:00:39,420
+where should the computing happen?
+
+11
+00:00:40,933 --> 00:00:42,691
+The answer is not one place.
+
+12
+00:00:42,691 --> 00:00:44,763
+Computing runs along a continuum.
+
+13
+00:00:44,763 --> 00:00:47,838
+At one end are phones, laptops and campus kiosks:
+
+14
+00:00:47,838 --> 00:00:49,596
+instant, private, but small.
+
+15
+00:00:49,596 --> 00:00:56,124
+In the middle sits a campus edge server, close to users, and able to keep working if the internet fails.
+
+16
+00:00:56,124 --> 00:00:57,882
+At the far end is the cloud:
+
+17
+00:00:57,882 --> 00:01:04,348
+practically unlimited power, and the easiest to manage, but every request has to travel there and back.
+
+18
+00:01:04,348 --> 00:01:06,043
+Good designs use all three.
+
+19
+00:01:07,533 --> 00:01:16,136
+Development starts in the cloud, on a managed machine learning platform such as Amazon SageMaker, Google Vertex AI, or Azure Machine Learning.
+
+20
+00:01:16,136 --> 00:01:18,377
+The provider runs the infrastructure.
+
+21
+00:01:18,377 --> 00:01:29,827
+The team opens a hosted notebook, prepares data, launches a training job on hardware that exists only while the job runs, tracks every experiment, and stores the result in a model registry.
+
+22
+00:01:29,827 --> 00:01:34,371
+Every model can be traced back to the exact data and code that produced it.
+
+23
+00:01:35,867 --> 00:01:38,325
+Training needs the right hardware.
+
+24
+00:01:38,325 --> 00:01:41,361
+CPUs handle general work and small models.
+
+25
+00:01:41,361 --> 00:01:47,218
+GPUs run thousands of calculations in parallel, which is ideal for deep learning.
+
+26
+00:01:47,218 --> 00:01:51,194
+TPUs are Google's chips, built purely for matrix maths.
+
+27
+00:01:51,194 --> 00:01:54,447
+For the chatbot, one mid-range GPU is enough:
+
+28
+00:01:54,447 --> 00:01:57,773
+an NVIDIA A10G costs about one dollar an hour.
+
+29
+00:01:57,773 --> 00:02:02,256
+The tabular risk model needs only a CPU, at around nine cents.
+
+30
+00:02:02,256 --> 00:02:06,160
+The most powerful chip is not the most cost-effective.
+
+31
+00:02:06,160 --> 00:02:09,269
+What matters is the cost per useful result.
+
+32
+00:02:10,767 --> 00:02:15,413
+Before any model reaches students, it passes through an MLOps pipeline.
+
+33
+00:02:15,413 --> 00:02:17,442
+Data is ingested and validated.
+
+34
+00:02:17,442 --> 00:02:18,685
+Features are built.
+
+35
+00:02:18,685 --> 00:02:25,230
+The model is trained and tracked, then evaluated against the current champion on the same test data.
+
+36
+00:02:25,230 --> 00:02:31,250
+It must reach an AUC of at least zero point eight, and beat the model already in production.
+
+37
+00:02:31,250 --> 00:02:35,046
+Then it is registered, and a named person must approve it.
+
+38
+00:02:35,046 --> 00:02:36,682
+Only then is it deployed.
+
+39
+00:02:36,682 --> 00:02:40,478
+If a gate fails, the run stops, and the model is rejected.
+
+40
+00:02:41,967 --> 00:02:43,440
+Now the model is live.
+
+41
+00:02:43,440 --> 00:02:45,984
+A student types a question at a kiosk.
+
+42
+00:02:45,984 --> 00:02:54,153
+The request reaches an API gateway, which checks the student's sign-in, validates the input, and removes personal details.
+
+43
+00:02:54,153 --> 00:02:57,434
+A load balancer passes it to the serving runtime:
+
+44
+00:02:57,434 --> 00:03:02,188
+a container on a GPU that scales from one copy to many as demand rises.
+
+45
+00:03:02,188 --> 00:03:05,870
+The answer streams back with links to official sources.
+
+46
+00:03:05,870 --> 00:03:08,013
+New versions roll out carefully:
+
+47
+00:03:08,013 --> 00:03:13,370
+first in shadow, then to five percent of users, then twenty-five, then everyone.
+
+48
+00:03:13,370 --> 00:03:18,057
+If anything goes wrong, one change rolls back to the previous version.
+
+49
+00:03:19,567 --> 00:03:22,212
+Models do not stay accurate on their own.
+
+50
+00:03:22,212 --> 00:03:29,633
+When the university moved to blended teaching, students logged in less, and online discussion began to matter more.
+
+51
+00:03:29,633 --> 00:03:34,214
+Our monitoring measured this drift with the population stability index.
+
+52
+00:03:34,214 --> 00:03:38,537
+Logins scored over two, far past the alert level of zero point two.
+
+53
+00:03:38,537 --> 00:03:43,376
+The old model scored an AUC of zero point eight two eight on new-term data.
+
+54
+00:03:43,376 --> 00:03:50,281
+After retraining, the new version reached zero point eight seven five, passed every gate, and was approved.
+
+55
+00:03:51,767 --> 00:03:56,470
+We built a working prototype to test these ideas, using only synthetic data.
+
+56
+00:03:56,470 --> 00:04:02,041
+A training script validates the data, trains the model, and compares it with the champion.
+
+57
+00:04:02,041 --> 00:04:07,859
+An approval script records the human sign-off, and the serving API loads only approved models.
+
+58
+00:04:07,859 --> 00:04:10,087
+Bad input is rejected with an error.
+
+59
+00:04:10,087 --> 00:04:12,253
+A request without a key is refused.
+
+60
+00:04:12,253 --> 00:04:18,071
+And in batch mode, the API scored all twenty thousand students in under a quarter of a second.
+
+61
+00:04:19,567 --> 00:04:20,512
+Then we timed it.
+
+62
+00:04:20,512 --> 00:04:24,959
+Running the model inside the device took less than a hundredth of a millisecond.
+
+63
+00:04:24,959 --> 00:04:28,851
+Through the campus edge server, a request took about two milliseconds.
+
+64
+00:04:28,851 --> 00:04:34,132
+Through a simulated cloud link, with forty milliseconds of round trip, it took about forty-six.
+
+65
+00:04:34,132 --> 00:04:36,078
+Almost all of that is network time.
+
+66
+00:04:36,078 --> 00:04:37,245
+Then we cut the link.
+
+67
+00:04:37,245 --> 00:04:38,468
+The cloud call failed.
+
+68
+00:04:38,468 --> 00:04:40,136
+The edge model kept answering.
+
+69
+00:04:40,136 --> 00:04:45,807
+That is why kiosks keep a fallback model on campus, and queue their work until the connection returns.
+
+70
+00:04:47,300 --> 00:04:48,189
+Finally, cost.
+
+71
+00:04:48,189 --> 00:04:57,273
+For one training cycle and one month of serving, running everything on demand and always on comes to about seven hundred and fifty-two dollars.
+
+72
+00:04:57,273 --> 00:05:05,467
+Training on spot capacity, and letting the endpoint scale down at night, brings it to about three hundred and twenty-two dollars:
+
+73
+00:05:05,467 --> 00:05:07,500
+a saving of fifty-seven percent.
+
+74
+00:05:07,500 --> 00:05:10,866
+Almost all of it comes from not paying for idle GPUs.
+
+75
+00:05:10,866 --> 00:05:14,614
+Quantisation, caching, and budgets with alerts cut further.
+
+76
+00:05:14,614 --> 00:05:19,251
+These prices are illustrative, and must be checked before any deployment.
+
+77
+00:05:20,767 --> 00:05:22,748
+So the final design is hybrid.
+
+78
+00:05:22,748 --> 00:05:27,107
+Students' devices handle the interface and strip personal details.
+
+79
+00:05:27,107 --> 00:05:31,862
+The campus edge keeps latency low, and the service alive during outages.
+
+80
+00:05:31,862 --> 00:05:35,429
+The cloud trains, governs and serves the heavy models.
+
+81
+00:05:35,429 --> 00:05:42,232
+Managed services, the right hardware, careful serving, MLOps gates and cost controls all work together.
+
+82
+00:05:42,232 --> 00:05:43,486
+From cloud to edge:
+
+83
+00:05:43,486 --> 00:05:44,873
+that is AI in action.

@@ -1,0 +1,17 @@
+{
+  "run_id": "risk-v1-93971ef9821cce89",
+  "model_version": "risk-v1",
+  "params": {
+    "algorithm": "Pipeline",
+    "test_size": 0.2,
+    "seed": 0
+  },
+  "metrics": {
+    "auc": 0.8299,
+    "accuracy": 0.825,
+    "f1": 0.5125,
+    "train_seconds": 0.01
+  },
+  "data_sha256": "93971ef9821cce89",
+  "rows": 20000
+}

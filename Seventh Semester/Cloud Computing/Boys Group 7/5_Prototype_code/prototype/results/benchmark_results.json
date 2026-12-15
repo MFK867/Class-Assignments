@@ -1,0 +1,116 @@
+{
+  "timing": [
+    {
+      "target": "Edge device (in-process ONNX Runtime)",
+      "n": 200,
+      "p50_ms": 0.007,
+      "p95_ms": 0.008,
+      "mean_ms": 0.007
+    },
+    {
+      "target": "Campus edge server (HTTP, local network)",
+      "n": 200,
+      "p50_ms": 2.162,
+      "p95_ms": 3.098,
+      "mean_ms": 2.296
+    },
+    {
+      "target": "Cloud endpoint (HTTP, simulated WAN ~40 ms RTT)",
+      "n": 200,
+      "p50_ms": 46.494,
+      "p95_ms": 66.489,
+      "mean_ms": 48.32
+    }
+  ],
+  "outage": {
+    "cloud": "failed (ConnectError)",
+    "edge": "answered"
+  },
+  "samples": [
+    {
+      "request": {
+        "student_ref": "p-11456",
+        "logins_7d": 2,
+        "missed_submissions": 2,
+        "avg_quiz": 0.505,
+        "attendance_rate": 0.766,
+        "forum_posts_30d": 2,
+        "days_since_last_login": 3.7
+      },
+      "response": {
+        "request_id": "a254e8cf",
+        "student_ref": "p-11456",
+        "risk": "medium",
+        "score": 0.544,
+        "model_version": "risk-v2"
+      }
+    },
+    {
+      "request": {
+        "student_ref": "p-16528",
+        "logins_7d": 9,
+        "missed_submissions": 2,
+        "avg_quiz": 0.794,
+        "attendance_rate": 0.494,
+        "forum_posts_30d": 4,
+        "days_since_last_login": 0.1
+      },
+      "response": {
+        "request_id": "9424c9cd",
+        "student_ref": "p-16528",
+        "risk": "low",
+        "score": 0.043,
+        "model_version": "risk-v2"
+      }
+    }
+  ],
+  "validation_error_status": 422,
+  "no_auth_status": 401,
+  "models": {
+    "active": "risk-v2",
+    "models": [
+      {
+        "model_version": "risk-v1",
+        "status": "Approved",
+        "auc": 0.8299
+      },
+      {
+        "model_version": "risk-v2",
+        "status": "Approved",
+        "auc": 0.8747
+      }
+    ]
+  },
+  "batch": {
+    "students": 20000,
+    "seconds": 0.23,
+    "high_risk": 788
+  },
+  "versions": {
+    "risk-v1": {
+      "auc": 0.8299,
+      "accuracy": 0.825,
+      "f1": 0.5125,
+      "train_seconds": 0.01,
+      "status": "Approved"
+    },
+    "risk-v2": {
+      "auc": 0.8747,
+      "accuracy": 0.815,
+      "f1": 0.684,
+      "train_seconds": 0.01,
+      "champion_auc_on_this_holdout": 0.8278,
+      "status": "Approved"
+    }
+  },
+  "drift": {
+    "psi_term1_vs_term2": {
+      "logins_7d": 2.241,
+      "missed_submissions": 0.525,
+      "avg_quiz": 0.106,
+      "attendance_rate": 0.398,
+      "forum_posts_30d": 0.001,
+      "days_since_last_login": 0.215
+    }
+  }
+}
