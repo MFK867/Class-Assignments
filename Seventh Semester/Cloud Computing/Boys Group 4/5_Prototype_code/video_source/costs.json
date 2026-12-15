@@ -1,0 +1,152 @@
+{
+ "Web servers": [
+  60.74,
+  60.74,
+  60.74,
+  0
+ ],
+ "Application servers": [
+  121.47,
+  121.47,
+  121.47,
+  0
+ ],
+ "Database (primary instance and storage)": [
+  64.06,
+  64.06,
+  64.06,
+  0
+ ],
+ "Load balancer": [
+  25.19,
+  25.19,
+  25.19,
+  0
+ ],
+ "Object storage": [
+  11.5,
+  11.5,
+  11.5,
+  0
+ ],
+ "Customer-managed encryption keys": [
+  0,
+  13.94,
+  10.44,
+  3.5
+ ],
+ "Secrets management": [
+  0,
+  6.5,
+  3.9,
+  2.6
+ ],
+ "Web application firewall": [
+  0,
+  14,
+  14,
+  0
+ ],
+ "Threat detection": [
+  0,
+  38,
+  18,
+  20
+ ],
+ "Configuration monitoring": [
+  0,
+  32,
+  12.5,
+  19.5
+ ],
+ "Audit trail data events": [
+  0,
+  1,
+  1,
+  0
+ ],
+ "Central logging (ingest and storage)": [
+  2.65,
+  25.2,
+  13.7,
+  11.5
+ ],
+ "NAT gateways": [
+  0,
+  72.45,
+  37.35,
+  35.1
+ ],
+ "Admin VPN and bastion": [
+  0,
+  90.59,
+  21.59,
+  69
+ ],
+ "Isolated backups": [
+  0,
+  32.8,
+  23.45,
+  9.35
+ ],
+ "Vulnerability scanning": [
+  0,
+  6.25,
+  6.25,
+  0
+ ],
+ "Multi-AZ database standby": [
+  0,
+  52.56,
+  52.56,
+  0
+ ],
+ "Subtotal: workload (servers, database, load balancer, storage)": [
+  282.96,
+  282.96,
+  282.96,
+  0
+ ],
+ "Subtotal: security and resilience controls": [
+  2.65,
+  385.29,
+  214.74,
+  170.55
+ ],
+ "Total per month": [
+  285.61,
+  668.25,
+  497.7,
+  170.55
+ ],
+ "Security controls as a share of the total bill": [
+  0.00927838661111306,
+  0.576565656565657,
+  0.431464737793852,
+  null
+ ],
+ "Security controls: cost per 1,000 requests ($)": [
+  0.00053,
+  0.077058,
+  0.042948,
+  null
+ ],
+ "Optimised blueprint (B): saving compared with A": [
+  null,
+  null,
+  0.255218855218855,
+  null
+ ],
+ "Extra monthly cost compared with the reference baseline": [
+  null,
+  382.64,
+  212.09,
+  null
+ ],
+ "Annual loss that the extra spend must avoid to break even": [
+  null,
+  4591.68,
+  2545.08,
+  null
+ ]
+}

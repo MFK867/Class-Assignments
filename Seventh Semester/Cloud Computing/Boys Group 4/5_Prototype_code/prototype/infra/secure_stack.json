@@ -1,0 +1,126 @@
+[
+ {
+  "type": "storage_bucket",
+  "name": "student-uploads",
+  "properties": {
+   "block_public_access": true,
+   "kms_key": "cmk-data",
+   "versioning": true
+  }
+ },
+ {
+  "type": "storage_bucket",
+  "name": "app-logs",
+  "properties": {
+   "block_public_access": true,
+   "kms_key": "cmk-data",
+   "versioning": true
+  }
+ },
+ {
+  "type": "security_group",
+  "name": "web-sg",
+  "properties": {
+   "ingress": [
+    {
+     "cidr": "0.0.0.0/0",
+     "port": 443
+    }
+   ]
+  }
+ },
+ {
+  "type": "security_group",
+  "name": "db-sg",
+  "properties": {
+   "ingress": [
+    {
+     "cidr": "10.0.2.0/24",
+     "port": 5432
+    }
+   ]
+  }
+ },
+ {
+  "type": "iam_user",
+  "name": "admin-alice",
+  "properties": {
+   "admin": true,
+   "shared": false,
+   "mfa": true
+  }
+ },
+ {
+  "type": "iam_user",
+  "name": "admin-bilal",
+  "properties": {
+   "admin": true,
+   "shared": false,
+   "mfa": true
+  }
+ },
+ {
+  "type": "iam_policy",
+  "name": "deploy-policy",
+  "properties": {
+   "statements": [
+    {
+     "action": "s3:PutObject",
+     "resource": "arn:aws:s3:::deploy-artifacts/*"
+    }
+   ]
+  }
+ },
+ {
+  "type": "listener",
+  "name": "api-https",
+  "properties": {
+   "protocol": "HTTPS",
+   "min_tls": "1.3"
+  }
+ },
+ {
+  "type": "listener",
+  "name": "api-http-redirect",
+  "properties": {
+   "protocol": "HTTP",
+   "redirect_to_https": true
+  }
+ },
+ {
+  "type": "audit_trail",
+  "name": "main-trail",
+  "properties": {
+   "enabled": true,
+   "multi_region": true,
+   "log_validation": true
+  }
+ },
+ {
+  "type": "database",
+  "name": "portal-db",
+  "properties": {
+   "publicly_accessible": false,
+   "encrypted": true
+  }
+ },
+ {
+  "type": "backup_vault",
+  "name": "backups",
+  "properties": {
+   "shared_with_prod_credentials": false,
+   "versioning": true,
+   "object_lock": true
+  }
+ },
+ {
+  "type": "compute_instance",
+  "name": "app-1",
+  "properties": {
+   "environment": {
+    "DB_PASSWORD": "secretsmanager:prod/portal/db",
+    "REGION": "us-east-1"
+   }
+  }
+ }
+]

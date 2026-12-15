@@ -1,0 +1,122 @@
+[
+ {
+  "type": "storage_bucket",
+  "name": "student-uploads",
+  "properties": {
+   "block_public_access": false,
+   "kms_key": null,
+   "versioning": true
+  }
+ },
+ {
+  "type": "storage_bucket",
+  "name": "app-logs",
+  "properties": {
+   "block_public_access": true,
+   "kms_key": null,
+   "versioning": true
+  }
+ },
+ {
+  "type": "security_group",
+  "name": "web-sg",
+  "properties": {
+   "ingress": [
+    {
+     "cidr": "0.0.0.0/0",
+     "port": 443
+    },
+    {
+     "cidr": "0.0.0.0/0",
+     "port": 22
+    }
+   ]
+  }
+ },
+ {
+  "type": "security_group",
+  "name": "db-sg",
+  "properties": {
+   "ingress": [
+    {
+     "cidr": "0.0.0.0/0",
+     "port": 5432
+    }
+   ]
+  }
+ },
+ {
+  "type": "iam_user",
+  "name": "admin-shared",
+  "properties": {
+   "admin": true,
+   "shared": true,
+   "mfa": false
+  }
+ },
+ {
+  "type": "iam_user",
+  "name": "ops-lead",
+  "properties": {
+   "admin": true,
+   "shared": false,
+   "mfa": false
+  }
+ },
+ {
+  "type": "iam_policy",
+  "name": "deploy-policy",
+  "properties": {
+   "statements": [
+    {
+     "action": "*",
+     "resource": "*"
+    }
+   ]
+  }
+ },
+ {
+  "type": "listener",
+  "name": "api-http",
+  "properties": {
+   "protocol": "HTTP",
+   "redirect_to_https": false
+  }
+ },
+ {
+  "type": "audit_trail",
+  "name": "main-trail",
+  "properties": {
+   "enabled": false,
+   "multi_region": false,
+   "log_validation": false
+  }
+ },
+ {
+  "type": "database",
+  "name": "portal-db",
+  "properties": {
+   "publicly_accessible": true,
+   "encrypted": false
+  }
+ },
+ {
+  "type": "backup_vault",
+  "name": "backups",
+  "properties": {
+   "shared_with_prod_credentials": true,
+   "versioning": false,
+   "object_lock": false
+  }
+ },
+ {
+  "type": "compute_instance",
+  "name": "app-1",
+  "properties": {
+   "environment": {
+    "DB_PASSWORD": "Winter2026!",
+    "REGION": "us-east-1"
+   }
+  }
+ }
+]

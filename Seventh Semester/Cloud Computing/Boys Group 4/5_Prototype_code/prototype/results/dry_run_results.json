@@ -1,0 +1,396 @@
+{
+ "tests": [
+  {
+   "id": "T1",
+   "name": "Misconfiguration scan: public bucket, open ports, plaintext listener, weak logging and backups",
+   "risk_addressed": "Misconfiguration",
+   "controls": "Policy-as-code scanning; secure baseline; CI gate",
+   "checks_total": 4,
+   "checks_passed": 4,
+   "passed": true,
+   "details": [
+    {
+     "check": "insecure stack raises every expected rule",
+     "ok": true
+    },
+    {
+     "check": "public storage bucket reported as High (CS-001)",
+     "ok": true
+    },
+    {
+     "check": "database port open to the internet reported as Critical (CS-004)",
+     "ok": true
+    },
+    {
+     "check": "secure baseline has zero findings",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "T2",
+   "name": "Privileged identity: shared administrator account and MFA for administrative actions",
+   "risk_addressed": "Credential theft; insider misuse",
+   "controls": "Individual accounts; MFA; least privilege; audit trail",
+   "checks_total": 5,
+   "checks_passed": 5,
+   "passed": true,
+   "details": [
+    {
+     "check": "shared administrator account reported as Critical (CS-005)",
+     "ok": true
+    },
+    {
+     "check": "admin accounts without MFA reported (CS-006)",
+     "ok": true
+    },
+    {
+     "check": "wildcard IAM policy reported (CS-007)",
+     "ok": true
+    },
+    {
+     "check": "admin action without MFA refused (HTTP 403)",
+     "ok": true
+    },
+    {
+     "check": "same admin action with MFA accepted (HTTP 200)",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "T3",
+   "name": "Encryption in transit: TLS 1.3 only, certificate validation, mutual TLS between services",
+   "risk_addressed": "Interception; insecure APIs",
+   "controls": "TLS 1.3; certificate validation; mTLS",
+   "checks_total": 7,
+   "checks_passed": 7,
+   "passed": true,
+   "details": [
+    {
+     "check": "TLS 1.3 client with trusted CA succeeds and negotiates TLS 1.3",
+     "ok": true
+    },
+    {
+     "check": "client limited to TLS 1.2 is refused (no insecure fallback)",
+     "ok": true
+    },
+    {
+     "check": "client that does not trust the server's CA rejects the certificate",
+     "ok": true
+    },
+    {
+     "check": "plain-text HTTP request to the TLS port gets no answer",
+     "ok": true
+    },
+    {
+     "check": "mutual TLS: client without a certificate is rejected",
+     "ok": true
+    },
+    {
+     "check": "mutual TLS: client certificate from an untrusted CA is rejected",
+     "ok": true
+    },
+    {
+     "check": "mutual TLS: client with a certificate from the trusted CA is accepted",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "T4",
+   "name": "Network segmentation: five zones with default-deny security groups",
+   "risk_addressed": "Unauthorized network access; lateral movement",
+   "controls": "Network security groups; five-zone segmentation",
+   "checks_total": 3,
+   "checks_passed": 3,
+   "passed": true,
+   "details": [
+    {
+     "check": "4 required flows are allowed",
+     "ok": true
+    },
+    {
+     "check": "9 unneeded flows are denied (internet to database, web to database, and others)",
+     "ok": true
+    },
+    {
+     "check": "backup zone is unreachable from the internet and from the application zone",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "T5",
+   "name": "Least privilege and token security: roles, expired, tampered, unsigned and wrong-audience tokens",
+   "risk_addressed": "Unauthorized access; credential theft",
+   "controls": "IAM roles (RBAC); short-lived signed tokens",
+   "checks_total": 9,
+   "checks_passed": 9,
+   "passed": true,
+   "details": [
+    {
+     "check": "viewer cannot create a record (403)",
+     "ok": true
+    },
+    {
+     "check": "analyst can create a record (201)",
+     "ok": true
+    },
+    {
+     "check": "viewer can read it (200)",
+     "ok": true
+    },
+    {
+     "check": "analyst cannot rotate keys (403)",
+     "ok": true
+    },
+    {
+     "check": "no credentials (401)",
+     "ok": true
+    },
+    {
+     "check": "expired token (401)",
+     "ok": true
+    },
+    {
+     "check": "token with altered signature (401)",
+     "ok": true
+    },
+    {
+     "check": "unsigned token with alg=none (401)",
+     "ok": true
+    },
+    {
+     "check": "token for a different audience (401)",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "T6",
+   "name": "Input validation and abuse protection: schema checks, injection strings, rate limiting",
+   "risk_addressed": "Insecure APIs; denial of service and abuse",
+   "controls": "Input validation; API gateway rate limiting; safe responses",
+   "checks_total": 7,
+   "checks_passed": 7,
+   "passed": true,
+   "details": [
+    {
+     "check": "record reference with path traversal rejected (422)",
+     "ok": true
+    },
+    {
+     "check": "oversized note (501 characters) rejected (422)",
+     "ok": true
+    },
+    {
+     "check": "missing field rejected (422)",
+     "ok": true
+    },
+    {
+     "check": "injection-style text is stored as inert data and returned unchanged as JSON",
+     "ok": true
+    },
+    {
+     "check": "security headers present (nosniff, HSTS, no-store)",
+     "ok": true
+    },
+    {
+     "check": "burst of 15 requests: first 10 served (404 = authenticated, not found), last 5 limited (429)",
+     "ok": true
+    },
+    {
+     "check": "after 5 s of quiet the caller is served again",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "T7",
+   "name": "Encryption at rest and key lifecycle: envelope encryption, tamper detection, rotation, key loss",
+   "risk_addressed": "Data loss or leakage",
+   "controls": "AES-256-GCM; KMS-managed keys; rotation; key policy; backups of keys",
+   "checks_total": 5,
+   "checks_passed": 5,
+   "passed": true,
+   "details": [
+    {
+     "check": "stored bytes do not contain the plain text",
+     "ok": true
+    },
+    {
+     "check": "modified ciphertext is detected and refused",
+     "ok": true
+    },
+    {
+     "check": "data key moved to another record is refused (encryption context)",
+     "ok": true
+    },
+    {
+     "check": "key rotation re-wraps data keys (version 1 to 2) and data stays readable",
+     "ok": true
+    },
+    {
+     "check": "deleting the master key makes the data unrecoverable (why key backup and deletion controls matter)",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "T8",
+   "name": "Incident drill: exposed API key found, revoked, misuse blocked, audit trail intact and tamper-evident",
+   "risk_addressed": "Credential theft; insider and supply-chain threats",
+   "controls": "Secret scanning; revoke/rotate; audit logging; log integrity",
+   "checks_total": 10,
+   "checks_passed": 10,
+   "passed": true,
+   "details": [
+    {
+     "check": "secret scan finds the hard-coded key and the cloud access key in the pre-incident repository",
+     "ok": true
+    },
+    {
+     "check": "scan output is masked (the key itself is not repeated)",
+     "ok": true
+    },
+    {
+     "check": "exposed key works before revocation (the attack window)",
+     "ok": true
+    },
+    {
+     "check": "key revoked",
+     "ok": true
+    },
+    {
+     "check": "revoked key refused afterwards (401)",
+     "ok": true
+    },
+    {
+     "check": "remediated repository scans clean",
+     "ok": true
+    },
+    {
+     "check": "audit chain intact and the denial is recorded",
+     "ok": true
+    },
+    {
+     "check": "no secret value appears anywhere in the audit log",
+     "ok": true
+    },
+    {
+     "check": "edited log entry detected by hash chain",
+     "ok": true
+    },
+    {
+     "check": "deleted log entry detected by hash chain",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "cases_passed": 8,
+  "cases": 8,
+  "checks_passed": 50,
+  "checks": 50
+ },
+ "scan_before": {
+  "Critical": 2,
+  "High": 12,
+  "Medium": 0,
+  "Low": 0
+ },
+ "scan_after": {
+  "Critical": 0,
+  "High": 0,
+  "Medium": 0,
+  "Low": 0
+ },
+ "findings_before": [
+  {
+   "rule": "CS-004",
+   "severity": "Critical",
+   "resource": "security_group.db-sg",
+   "title": "Database port open to the internet"
+  },
+  {
+   "rule": "CS-005",
+   "severity": "Critical",
+   "resource": "iam_user.admin-shared",
+   "title": "Shared administrator account (no individual accountability)"
+  },
+  {
+   "rule": "CS-001",
+   "severity": "High",
+   "resource": "storage_bucket.student-uploads",
+   "title": "Storage bucket allows public access"
+  },
+  {
+   "rule": "CS-002",
+   "severity": "High",
+   "resource": "storage_bucket.app-logs",
+   "title": "Storage bucket not encrypted with a managed key"
+  },
+  {
+   "rule": "CS-002",
+   "severity": "High",
+   "resource": "storage_bucket.student-uploads",
+   "title": "Storage bucket not encrypted with a managed key"
+  },
+  {
+   "rule": "CS-003",
+   "severity": "High",
+   "resource": "security_group.web-sg",
+   "title": "Management port (SSH/RDP) open to the internet"
+  },
+  {
+   "rule": "CS-006",
+   "severity": "High",
+   "resource": "iam_user.admin-shared",
+   "title": "Privileged identity without multi-factor authentication"
+  },
+  {
+   "rule": "CS-006",
+   "severity": "High",
+   "resource": "iam_user.ops-lead",
+   "title": "Privileged identity without multi-factor authentication"
+  },
+  {
+   "rule": "CS-007",
+   "severity": "High",
+   "resource": "iam_policy.deploy-policy",
+   "title": "IAM policy grants all actions on all resources"
+  },
+  {
+   "rule": "CS-008",
+   "severity": "High",
+   "resource": "listener.api-http",
+   "title": "API listener accepts plaintext HTTP or TLS older than 1.2"
+  },
+  {
+   "rule": "CS-009",
+   "severity": "High",
+   "resource": "audit_trail.main-trail",
+   "title": "Audit logging disabled or not tamper-evident"
+  },
+  {
+   "rule": "CS-010",
+   "severity": "High",
+   "resource": "database.portal-db",
+   "title": "Database is public or not encrypted at rest"
+  },
+  {
+   "rule": "CS-011",
+   "severity": "High",
+   "resource": "backup_vault.backups",
+   "title": "Backups not isolated or not immutable"
+  },
+  {
+   "rule": "CS-012",
+   "severity": "High",
+   "resource": "compute_instance.app-1",
+   "title": "Secret stored in plain-text configuration"
+  }
+ ]
+}

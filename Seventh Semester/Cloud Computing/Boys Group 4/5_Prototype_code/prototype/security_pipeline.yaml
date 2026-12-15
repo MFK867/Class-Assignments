@@ -1,0 +1,28 @@
+# Security pipeline (GitHub Actions / GitLab CI style). Each gate stops the pipeline on failure.
+name: secure-delivery
+on: [pull_request]
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r requirements.txt
+      - name: Gate 1 - secret scanning (no credentials in code)
+        run: python secret_scan.py .
+      - name: Gate 2 - policy-as-code on infrastructure plan
+        run: |
+          terraform init -backend=false && terraform plan -out tf.plan
+          terraform show -json tf.plan > plan.json      # converted to the scanner's inventory format
+          python policy_scan.py infra/secure_stack.json --fail-on high
+      - name: Gate 3 - dependency and image scanning
+        run: |
+          pip-audit -r requirements.txt
+          docker build -t portal-api . && trivy image --exit-code 1 --severity HIGH,CRITICAL portal-api
+      - name: Gate 4 - dry-run security tests
+        run: python dry_run_tests.py
+  deploy:
+    needs: gates
+    environment: production        # human approval required before deploy
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "sign artifact, deploy with least-privilege role, verify with config scan"

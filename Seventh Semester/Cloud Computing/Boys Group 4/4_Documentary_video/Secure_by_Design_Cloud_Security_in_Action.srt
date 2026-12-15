@@ -1,0 +1,371 @@
+1
+00:00:00,600 --> 00:00:04,045
+Secure by design: a cloud security blueprint in action.
+
+2
+00:00:04,045 --> 00:00:13,315
+In the next few minutes, we follow one cloud application from its first design decision to a working test, and we look at what the protection costs.
+
+3
+00:00:14,815 --> 00:00:17,087
+Picture a university student portal.
+
+4
+00:00:17,087 --> 00:00:25,038
+Twenty thousand users, a web front end, an application tier, and a database full of private records, all running in the cloud.
+
+5
+00:00:25,038 --> 00:00:26,553
+Convenient, and exposed.
+
+6
+00:00:26,553 --> 00:00:34,126
+A single public storage bucket, a single stolen password, or a single unencrypted connection can be enough for a breach.
+
+7
+00:00:34,126 --> 00:00:35,956
+So where does security begin?
+
+8
+00:00:37,456 --> 00:00:40,183
+It begins with a question: who is responsible?
+
+9
+00:00:40,183 --> 00:00:42,140
+In the cloud, security is shared.
+
+10
+00:00:42,140 --> 00:00:46,349
+The provider protects the data centres, the hardware, and the platform.
+
+11
+00:00:46,349 --> 00:00:50,499
+The customer protects its data, its identities, and its configuration.
+
+12
+00:00:50,499 --> 00:00:53,286
+The more you manage yourself, the more you own.
+
+13
+00:00:53,286 --> 00:00:58,266
+Even in software as a service, the customer still controls users, roles and sharing.
+
+14
+00:00:58,266 --> 00:01:02,949
+And our three goals never change: confidentiality, integrity, and availability.
+
+15
+00:01:04,449 --> 00:01:09,016
+Identity comes first, because a valid login can walk past every firewall.
+
+16
+00:01:09,016 --> 00:01:13,207
+Every administrator gets an individual account, never a shared one.
+
+17
+00:01:13,207 --> 00:01:20,464
+Multi-factor authentication adds a second proof, and phishing-resistant security keys are best for privileged users.
+
+18
+00:01:20,464 --> 00:01:22,966
+Roles grant only the access a job needs.
+
+19
+00:01:22,966 --> 00:01:29,409
+Applications get short-lived tokens, and their secrets live in a secrets manager, never in source code.
+
+20
+00:01:30,909 --> 00:01:32,986
+Next, protect the data itself.
+
+21
+00:01:32,986 --> 00:01:41,707
+At rest, records are encrypted with AES two fifty six, under keys held in a key management service, and rotated on a schedule.
+
+22
+00:01:41,707 --> 00:01:50,775
+In transit, everything uses TLS one point three, and services inside the system prove their identity to each other with mutual TLS.
+
+23
+00:01:50,775 --> 00:01:52,713
+But encryption is not magic.
+
+24
+00:01:52,713 --> 00:01:58,804
+A compromised identity can still read decrypted data, and a deleted key means lost data.
+
+25
+00:01:58,804 --> 00:02:03,373
+So encryption works alongside access control, never instead of it.
+
+26
+00:02:04,873 --> 00:02:05,921
+Now the network.
+
+27
+00:02:05,921 --> 00:02:11,619
+We split it into five zones: public, private application, data, management, and backup.
+
+28
+00:02:11,619 --> 00:02:14,633
+Security groups follow one rule: default deny.
+
+29
+00:02:14,633 --> 00:02:16,467
+Only four flows are allowed.
+
+30
+00:02:16,467 --> 00:02:20,397
+The internet may reach the web tier on port four four three.
+
+31
+00:02:20,397 --> 00:02:24,065
+The web tier may reach the application on eighty eighty.
+
+32
+00:02:24,065 --> 00:02:28,126
+The application may reach the database on five four three two.
+
+33
+00:02:28,126 --> 00:02:32,187
+And administrators, through a VPN, may reach one bastion host.
+
+34
+00:02:32,187 --> 00:02:38,083
+Everything else is blocked, so a compromised web server still cannot talk to the database.
+
+35
+00:02:39,583 --> 00:02:44,517
+Rules like these must not depend on someone remembering to click the right box.
+
+36
+00:02:44,517 --> 00:02:52,512
+So the infrastructure is written as code, with Terraform, and every change travels through a pipeline with four automatic gates.
+
+37
+00:02:52,512 --> 00:02:53,824
+First, a secret scan.
+
+38
+00:02:53,824 --> 00:02:56,510
+Second, a policy scan of the configuration.
+
+39
+00:02:56,510 --> 00:02:59,071
+Third, a scan of dependencies and images.
+
+40
+00:02:59,071 --> 00:03:00,507
+Fourth, security tests.
+
+41
+00:03:00,507 --> 00:03:04,692
+Then a named person approves, and only then does the change deploy.
+
+42
+00:03:06,192 --> 00:03:08,455
+Six threats cover most incidents.
+
+43
+00:03:08,455 --> 00:03:11,815
+Misconfiguration, answered by automated scanning.
+
+44
+00:03:11,815 --> 00:03:17,164
+Credential theft, answered by multi-factor authentication and least privilege.
+
+45
+00:03:17,164 --> 00:03:20,661
+Insecure APIs, answered by validation and gateways.
+
+46
+00:03:20,661 --> 00:03:26,010
+Data loss and ransomware, answered by encryption and isolated, tested backups.
+
+47
+00:03:26,010 --> 00:03:31,085
+Denial of service, answered by a web application firewall and rate limits.
+
+48
+00:03:31,085 --> 00:03:38,079
+And insider and supply chain risks, answered by audit trails, signed software and dependency scanning.
+
+49
+00:03:39,579 --> 00:03:40,385
+Does it work?
+
+50
+00:03:40,385 --> 00:03:43,668
+We built a prototype, using only simulated resources.
+
+51
+00:03:43,668 --> 00:03:46,580
+First we scanned a deliberately insecure stack.
+
+52
+00:03:46,580 --> 00:03:53,704
+It had a public bucket, a database open to the internet, a shared administrator account, and a plain text listener.
+
+53
+00:03:53,704 --> 00:03:59,217
+The scanner reported two critical and twelve high findings, and the pipeline gate failed.
+
+54
+00:03:59,217 --> 00:04:01,572
+Then we scanned the hardened baseline.
+
+55
+00:04:01,572 --> 00:04:02,439
+Zero findings.
+
+56
+00:04:02,439 --> 00:04:03,430
+The gate passed.
+
+57
+00:04:04,930 --> 00:04:07,556
+Then we ran eight dry-run test cases.
+
+58
+00:04:07,556 --> 00:04:12,100
+Administrators without multi-factor authentication were refused.
+
+59
+00:04:12,100 --> 00:04:15,649
+Expired, altered and unsigned tokens were refused.
+
+60
+00:04:15,649 --> 00:04:19,198
+A client limited to TLS one point two was refused.
+
+61
+00:04:19,198 --> 00:04:23,315
+A client with no certificate was refused under mutual TLS.
+
+62
+00:04:23,315 --> 00:04:27,929
+Bad input was rejected, and a burst of requests was rate limited.
+
+63
+00:04:27,929 --> 00:04:32,969
+Stored data was unreadable without its key, and tampering was detected.
+
+64
+00:04:32,969 --> 00:04:36,519
+All eight cases passed, fifty checks out of fifty.
+
+65
+00:04:38,019 --> 00:04:41,017
+Security also has a speed cost, so we measured it.
+
+66
+00:04:41,017 --> 00:04:44,735
+A new plain connection took under two tenths of a millisecond.
+
+67
+00:04:44,735 --> 00:04:47,673
+TLS one point three took about one and a quarter.
+
+68
+00:04:47,673 --> 00:04:52,170
+Mutual TLS took about two and a quarter, because of the client certificate.
+
+69
+00:04:52,170 --> 00:04:57,147
+Once a connection is reused, all three cost about nine hundredths of a millisecond.
+
+70
+00:04:57,147 --> 00:05:02,664
+The full chain of application controls added about six tenths of a millisecond to a request.
+
+71
+00:05:02,664 --> 00:05:04,643
+Strong security is cheap in time.
+
+72
+00:05:06,143 --> 00:05:07,583
+Now an incident drill.
+
+73
+00:05:07,583 --> 00:05:11,251
+A service key is accidentally committed to a repository.
+
+74
+00:05:11,251 --> 00:05:13,084
+The secret scanner finds it.
+
+75
+00:05:13,084 --> 00:05:16,424
+Until the key is revoked, an attacker could use it.
+
+76
+00:05:16,424 --> 00:05:19,437
+We revoke it, and the next request is refused.
+
+77
+00:05:19,437 --> 00:05:24,872
+The audit log records the denial, contains no secret, and its hash chain is intact.
+
+78
+00:05:24,872 --> 00:05:30,373
+When we edit or delete a log entry, the chain breaks, and the tampering is detected.
+
+79
+00:05:30,373 --> 00:05:36,857
+Then we assess the data, restore a clean configuration, and add scanning so it cannot happen again.
+
+80
+00:05:38,357 --> 00:05:39,232
+Finally, cost.
+
+81
+00:05:39,232 --> 00:05:46,047
+For a small portal, the servers, database and storage come to about two hundred eighty three dollars a month.
+
+82
+00:05:46,047 --> 00:05:53,425
+The full blueprint adds about three hundred eighty five dollars of controls, for a total near six hundred sixty eight.
+
+83
+00:05:53,425 --> 00:06:03,553
+An optimised version, with the same controls but smarter settings, adds about two hundred fifteen, a total near four ninety eight, a saving of twenty six percent.
+
+84
+00:06:03,553 --> 00:06:07,742
+The prices are illustrative and must be verified before deployment.
+
+85
+00:06:07,742 --> 00:06:15,620
+Some controls are never cut for cost: multi-factor authentication, encryption, default deny, audit logs, and isolated backups.
+
+86
+00:06:17,120 --> 00:06:20,928
+So the blueprint is simple to say, and disciplined to build.
+
+87
+00:06:20,928 --> 00:06:22,768
+Share responsibility clearly.
+
+88
+00:06:22,768 --> 00:06:23,974
+Put identity first.
+
+89
+00:06:23,974 --> 00:06:26,258
+Encrypt data at rest and in transit.
+
+90
+00:06:26,258 --> 00:06:28,797
+Segment the network and deny by default.
+
+91
+00:06:28,797 --> 00:06:31,082
+Build everything from reviewed code.
+
+92
+00:06:31,082 --> 00:06:34,635
+Monitor, practise your response, and keep your evidence.
+
+93
+00:06:34,635 --> 00:06:37,237
+That is cloud security, secure by design.
